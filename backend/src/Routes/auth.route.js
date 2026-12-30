@@ -8,6 +8,8 @@ const authControllers = require("../Controllers/auth.controller");
 
 authRouter.post("/createAccount" , authControllers.createAccount);
 
+authRouter.get("/login" , authControllers.login);
+
 
 
 module.exports = authRouter;

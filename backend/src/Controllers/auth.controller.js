@@ -63,10 +63,69 @@ async function createAccount(req, res) {
 }
 
 
+async function login(req , res) {
+    try {
+        const {email , password} = req.body;
+
+        if(!email || !password){
+            return res.status(409).json({
+                success: false,
+                message : "Please provide email and password"
+            })
+        }
+
+        const user  = await userModel.findOne({email});
+
+        if(!user){
+            return res.status(404).json({
+                success : false,
+                message : "user not exist"
+            })
+        }
+
+            
+        const isPassValid  = await bcrypt.compare(password , user.password)
+
+        if(!isPassValid){
+            return res.status(409).json({
+                success: false,
+                message : "Password is not valid"
+            })
+        }
+
+        const token = jwt.sign({
+            userId : user._id
+        },process.env.JWT_KEY, {
+            expiresIn: "7d"
+        });
+
+        res.cookie("token" , token, {
+            httpOnly : false,
+            secure: false,
+            samesite: "/",
+            maxAge: 7*24*60*60*100
+        })
+
+        res.status(200).json({
+            success: true,
+            message : "login successfull"
+            
+        })
+
+
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({
+            success : false ,
+            message : error.message
+        })
+    }
+}
 
 
 
 
 module.exports = {
-    createAccount
+    createAccount,
+    login
 }

@@ -1,11 +1,20 @@
+const cartModel = require("../Schemas/cartModel");
 const userModel = require("../Schemas/cartModel")
-const productModel = require("../Schemas/productModel")
+const productModel = require("../Schemas/productModel");
+
 
 async function cartUpdate(req, res) {
     try {
-        const {productId , userId , quantity} = req.body;
+        const {productId , quantity} = req.body;
+        const userId = req.user?.userId
 
-        if (!productId && !userId ){
+        if (!userId ){
+            return res.status(403).json({
+                message : "user information is not provided",
+                success : false 
+            })
+        }
+        if (!productId ){
             return res.status(403).json({
                 message : "Information is missing",
                 success : false 
@@ -29,9 +38,20 @@ async function cartUpdate(req, res) {
             })
         }
 
+        const addInCart = await cartModel.create(
+            {   userId : userId,
+                productId: productData._id,
+                title: productData.title,
+                price: productData.price,
+                discountPercentage: productData.discountPercentage,
+                brand: productData.brand,
+                thumbnail : productData.thumbnail,
+                quantity: quantity
+            }); 
+
         res.status(200).json({
-            success : false ,
-            productData 
+            success : true ,
+            addInCart 
         })
 
     } catch (error) {
