@@ -85,12 +85,12 @@ async function productdata(req, res) {
         // RESPONSE
         // ---------------------------------------------
 
-        console.log(
-            `Fetched ${productData.length} products`,
-            `| skip: ${skip}`,
-            `| limit: ${limit}`,
-            `| total: ${totalProducts}`
-        );
+        //  console.log(
+        //     `Fetched ${productData.length} products`,
+        //     `| skip: ${skip}`,
+        //     `| limit: ${limit}`,
+        //     `| total: ${totalProducts}`
+        // );
 
 
         return res.status(200).json({
@@ -123,7 +123,7 @@ async function productById(req , res) {
         if(!productId){
             return res.status(400).json({message : "productId is not defined"})
         } 
-        console.log(productId)
+        // console.log(productId)
 
         const product = await productModel.findById(productId);
 
