@@ -1,48 +1,32 @@
-import { createContext, useEffect, useState } from "react";
-
+import { createContext } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import {
-    addCartItem,
-    increaseCartQuantity,
-    decreaseCartQuantity,
-    removeCartItem
-} from "./cart.actions";
+    addToCart as addToCartSlice,
+    increaseQty as increaseQtySlice,
+    decreaseQty as decreaseQtySlice,
+    removeItem as removeItemSlice,
+} from "../../redux/slices/Cart.slice";
 
 export const CartContext = createContext(null);
 
 const CartProvider = ({ children }) => {
+    const dispatch = useDispatch();
+    const cart = useSelector((state) => state.cart?.cartItems ?? []);
 
-    const [cart, setCart] = useState(() => {
-        const savedCart = localStorage.getItem("cart");
-
-        return savedCart ? JSON.parse(savedCart) : [];
-    });
-
-    useEffect(() => {
-        localStorage.setItem("cart", JSON.stringify(cart));
-    }, [cart]);
-
-    const addToCart = (product, quantity = 1) => {
-        setCart((prev) =>
-            addCartItem(prev, product, quantity)
-        );
+    const addToCart = (product) => {
+        dispatch(addToCartSlice(product));
     };
 
     const increaseQty = (_id) => {
-        setCart((prev) =>
-            increaseCartQuantity(prev, _id)
-        );
+        dispatch(increaseQtySlice(_id));
     };
 
     const decreaseQty = (_id) => {
-        setCart((prev) =>
-            decreaseCartQuantity(prev, _id)
-        );
+        dispatch(decreaseQtySlice(_id));
     };
 
     const removeItem = (_id) => {
-        setCart((prev) =>
-            removeCartItem(prev, _id)
-        );
+        dispatch(removeItemSlice(_id));
     };
 
     return (
@@ -52,7 +36,7 @@ const CartProvider = ({ children }) => {
                 addToCart,
                 increaseQty,
                 decreaseQty,
-                removeItem
+                removeItem,
             }}
         >
             {children}

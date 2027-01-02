@@ -2,9 +2,15 @@ import { FaCartArrowDown, FaStar } from "react-icons/fa";
 import { CiHeart } from "react-icons/ci";
 import { Link } from "react-router-dom";
 
+
+import { useDispatch } from "react-redux";
+import { addToCart } from "../../redux/slices/Cart.slice";
+
+
 import useProductCardItem from "../hooks/useProductCardItem";
 
 const ProductCardItem = ({ item }) => {
+    const dispatch  = useDispatch()
 
     const {
         discountedPrice,
@@ -86,7 +92,11 @@ const ProductCardItem = ({ item }) => {
 
                     <button
                         type="button"
-                        onClick={handleAddToCart}
+                        onClick={
+                            // ()=>{dispatch(addToCart(item))
+                            handleAddToCart  }
+                        // }
+                        
                         className="w-full flex items-center justify-center gap-2 text-blue-500 px-4 py-2 rounded border-2 border-blue-500 hover:bg-blue-500 hover:text-white transition"
                     >
                         <FaCartArrowDown />
@@ -162,7 +172,9 @@ const ProductCardItem = ({ item }) => {
 
                         <button
                             type="button"
-                            onClick={handleAddToCart}
+                            onClick={()=>{dispatch(addToCart(item))
+                                handleAddToCart  }
+                                }
                             className="mt-2 flex items-center justify-center gap-1 text-blue-500 px-3 py-2 rounded border-2 border-blue-500 text-xs hover:bg-blue-500 hover:text-white transition"
                         >
                             <FaCartArrowDown />

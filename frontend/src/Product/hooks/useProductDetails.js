@@ -52,9 +52,7 @@ const useProductDetails = (_id) => {
     };
 
     const handleAddToCart = () => {
-        addToCart(product, quantity);
-
-        alert("Added to cart");
+        addCartItem(product, quantity);
 
         navigate("/ShoppingCart");
     };

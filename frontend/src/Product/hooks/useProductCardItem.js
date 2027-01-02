@@ -20,7 +20,6 @@ const useProductCardItem = (item) => {
 
         console.log(`${item.title} added in`);
 
-        alert("Added to cart");
     };
 
     return {

@@ -8,10 +8,14 @@ import {
 import { Link } from "react-router-dom";
 import { IoReorderThreeOutline } from "react-icons/io5";
 
+
 import useNavbar from "../hooks/useNavbar";
+import { useSelector } from "react-redux";
 
 const Navbar = () => {
 
+    const cartCount  = useSelector((state)=> state.cart?.cartLen ?? 0 )
+    console.log(cartCount)
     const {
         open,
         toggleMenu,
@@ -152,7 +156,7 @@ const Navbar = () => {
                             <ShoppingCart size={20} />
 
                             {cartHasItem && (
-                                <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                                <span className="absolute top-0 right-0 w-2 h-2 text-red-800 font-bold rounded-full">{cartCount}</span>
                             )}
 
                         </Link>
